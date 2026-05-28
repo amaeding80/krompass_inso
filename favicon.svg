@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Hintergrund: Espresso-Braun mit Abrundung -->
+  <rect width="64" height="64" rx="12" fill="#3D2D1C"/>
+
+  <!-- Kompassrose – 4 Nadeln in Gold -->
+  <!-- Nord (groß) -->
+  <path d="M32 5 L36 28 L32 25 L28 28 Z" fill="#C9A84C"/>
+  <!-- Süd (etwas kleiner) -->
+  <path d="M32 59 L36 36 L32 39 L28 36 Z" fill="#C9A84C" opacity="0.65"/>
+  <!-- Ost -->
+  <path d="M59 32 L36 36 L39 32 L36 28 Z" fill="#C9A84C" opacity="0.75"/>
+  <!-- West -->
+  <path d="M5 32 L28 36 L25 32 L28 28 Z" fill="#C9A84C" opacity="0.75"/>
+
+  <!-- Kleiner Goldring in der Mitte -->
+  <circle cx="32" cy="32" r="10" fill="#3D2D1C" stroke="#C9A84C" stroke-width="1.5"/>
+
+  <!-- K – ivory, zentriert, kräftig -->
+  <text x="32" y="38"
+        font-family="Georgia, 'Palatino Linotype', serif"
+        font-size="16"
+        font-weight="700"
+        fill="#F5F0E6"
+        text-anchor="middle"
+        dominant-baseline="auto">K</text>
+</svg>
