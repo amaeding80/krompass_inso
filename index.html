@@ -491,19 +491,6 @@ nav {
 .mob-menu a:last-child { border-bottom: none; }
 .mob-menu a:hover { color: var(--gold); }
 
-.mob-menu .mob-cta {
-  margin-top: 12px;
-  background: var(--gold);
-  color: var(--navy);
-  padding: 14px 20px;
-  border-radius: var(--radius);
-  font-weight: 700;
-  text-align: center;
-  font-size: 0.88rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border-bottom: none;
-}
 
 /* ===== HERO ===== */
 #hero {
@@ -1373,6 +1360,16 @@ footer {
   .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
 
+/* --- Tablet Hochformat (iPad, Fire HD, Samsung Tab) --- */
+@media (orientation: portrait) and (max-width: 1366px) {
+  .team-grid { grid-template-columns: 1fr; gap: 24px; }
+  .team-profile { flex-direction: column; }
+  .team-profile__left { width: 100%; padding: 24px 22px; }
+  .team-profile__right { border-left: none; border-top: 3px solid var(--gold-pale); }
+  .kontakt-layout { grid-template-columns: 1fr; gap: 36px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+}
+
 /* --- Tablet portrait – iPad, Amazon Fire (≤800px) – Hamburger-Nav aktiv --- */
 @media (max-width: 800px) {
   html { scroll-padding-top: 68px; }
@@ -1391,10 +1388,12 @@ footer {
   .wege-grid { grid-template-columns: 1fr; }
   .weg-card { padding: 28px 24px; }
 
+  .team-grid { grid-template-columns: 1fr; gap: 24px; }
   .team-profile { flex-direction: column; }
-  .team-profile__left { width: 100%; padding: 22px 20px; }
-  .team-profile__right { padding: 20px 22px; border-left: none; border-top: 3px solid var(--gold-pale); }
-  .team-profile__stats { flex-direction: row; gap: 16px; }
+  .team-profile__left { width: 100%; padding: 24px 22px; }
+  .team-profile__right { padding: 22px 22px; border-left: none; border-top: 3px solid var(--gold-pale); }
+  .team-profile__stats { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+  .team-profile__name { font-size: 1.3rem; }
 
   .footer-inner { grid-template-columns: 1fr; gap: 28px; }
   .callout-inner { flex-direction: column; text-align: center; }
@@ -1461,7 +1460,7 @@ footer {
   .form-actions .btn { width: 100%; }
 
   .footer-inner { gap: 24px; }
-  .footer-col ul { flex-direction: column; gap: 6px; }
+  .footer-col ul { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
 
   .timeline::before { display: none; }
@@ -1597,7 +1596,7 @@ footer {
   <a href="#team" onclick="closeMenu()">Team</a>
   <a href="https://www.glaeubigerinformation.de/t/392/proceeding-search/" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">GIS – Gläubigerinformation</a>
   <a href="#kontakt" onclick="closeMenu()">Kontakt</a>
-  <a href="#kontakt" class="mob-cta" onclick="closeMenu()">Direktkontakt</a>
+  <a href="#kontakt" onclick="closeMenu()">Direktkontakt</a>
 </div>
 
 <!-- HERO -->
