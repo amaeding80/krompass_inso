@@ -2073,6 +2073,10 @@ footer {
           </button>
         </form>
 
+        <div id="form-error" style="display:none;background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:16px;margin-bottom:16px;color:#991b1b;font-size:0.9rem;text-align:center;">
+          Leider ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an <a href="mailto:kanzlei@krompass-inso.com" style="color:#991b1b;font-weight:600;">kanzlei@krompass-inso.com</a>.
+        </div>
+
         <div id="form-success" style="display:none;text-align:center;padding:32px 0;">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" style="margin:0 auto 16px;" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           <h4 style="font-size:1.1rem;color:var(--navy);margin-bottom:8px;">Nachricht gesendet</h4>
@@ -2179,12 +2183,16 @@ window.addEventListener('scroll', function() {
 }, { passive: true });
 
 // ===== KONTAKT FORM =====
+const FORMSPREE_ID = 'mdajyrqb'; // Formspree Form-ID
+
 function handleSubmit(e) {
   e.preventDefault();
   const form = document.getElementById('kontakt-form');
   const success = document.getElementById('form-success');
+  const errorBox = document.getElementById('form-error');
+  const btn = form.querySelector('button[type="submit"]');
 
-  // Simple validation
+  // Validation
   const inputs = form.querySelectorAll('[required]');
   let valid = true;
   inputs.forEach(input => {
@@ -2195,12 +2203,33 @@ function handleSubmit(e) {
       input.style.borderColor = '';
     }
   });
-
   if (!valid) return;
 
-  // Simulate send (replace with actual endpoint)
-  form.style.display = 'none';
-  success.style.display = 'block';
+  // Loading state
+  btn.disabled = true;
+  btn.textContent = 'Wird gesendet …';
+  if (errorBox) errorBox.style.display = 'none';
+
+  const data = new FormData(form);
+
+  fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  })
+  .then(response => {
+    if (response.ok) {
+      form.style.display = 'none';
+      success.style.display = 'block';
+    } else {
+      throw new Error('Serverfehler');
+    }
+  })
+  .catch(() => {
+    btn.disabled = false;
+    btn.innerHTML = 'Nachricht absenden <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+    if (errorBox) errorBox.style.display = 'block';
+  });
 }
 
 // ===== INTERSECTION OBSERVER: Animate sections in =====
